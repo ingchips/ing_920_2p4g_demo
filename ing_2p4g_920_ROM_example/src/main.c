@@ -167,11 +167,15 @@ uintptr_t app_main()
 #endif
 
     SYSCTRL_Init();
+    SYSCTRL_EnableDCDCMode(1);
+	
     // setup event handlers
     platform_set_evt_callback_table(&evt_cb_table);
 
     setup_peripherals();
 
+    platform_config(PLATFORM_CFG_LL_DBG_FLAGS, 0x10);
+	
     trace_rtt_init(&trace_ctx);
     uart_console_start();
     // TODO: config trace mask
